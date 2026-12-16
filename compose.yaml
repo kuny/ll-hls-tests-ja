@@ -1,0 +1,36 @@
+name: ll-hls-tests
+
+services:
+  liveserver:
+    build:
+      context: .
+      dockerfile: liveserver/Dockerfile
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - mediamtx
+    ports:
+      - "${LIVESERVER_BIND:-127.0.0.1}:${LIVESERVER_PORT:-8080}:8080"
+    environment:
+      TZ: ${TZ:-Asia/Tokyo}
+      LISTEN_ADDR: ":8080"
+      MEDIAMTX_HLS_URL: ${MEDIAMTX_HLS_URL:-http://mediamtx:8888}
+      RTSP_URL: ${RTSP_URL:-rtsp://mediamtx:8554/test}
+      STREAM_NAME: ${STREAM_NAME:-test}
+      VIDEO_WIDTH: ${VIDEO_WIDTH:-1280}
+      VIDEO_HEIGHT: ${VIDEO_HEIGHT:-720}
+      VIDEO_FPS: ${VIDEO_FPS:-30}
+      VIDEO_GOP: ${VIDEO_GOP:-30}
+      VIDEO_BITRATE: ${VIDEO_BITRATE:-2500k}
+      SNAPSHOT_INTERVAL: ${SNAPSHOT_INTERVAL:-1s}
+      EXPERIMENT_AUTOSTART: ${EXPERIMENT_AUTOSTART:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+
+  mediamtx:
+    image: bluenviron/mediamtx:1.22.1
+    restart: unless-stopped
+    environment:
+      MTX_HLSSEGMENTDURATION: ${HLS_SEGMENT_DURATION:-1s}
+      MTX_HLSPARTDURATION: ${HLS_PART_DURATION:-200ms}
+    volumes:
+      - ./mediamtx/mediamtx.yml:/mediamtx.yml:ro

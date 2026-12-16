@@ -1,0 +1,5 @@
+.git
+.env
+**/.DS_Store
+liveserver/web/static/vendor/*.js
+liveserver/web/static/vendor/*.css

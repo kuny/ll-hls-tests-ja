@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LL-HLS 配信実験</title>
+  <link rel="stylesheet" href="/static/vendor/video-js.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>LL-HLS 配信実験</h1>
+      <label class="toggle">
+        <input type="checkbox" id="experiment-toggle" role="switch" aria-describedby="status">
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <span class="toggle-label">実験</span>
+      </label>
+    </header>
+
+    <section class="status-bar">
+      <div>状態: <span id="status" class="status status-unknown" aria-live="polite">取得中…</span></div>
+      <div class="clock">ブラウザ時刻: <span id="clock">--:--:--.---</span></div>
+    </section>
+
+    <section class="viewer">
+      <div id="snapshot-view" class="snapshot-view">
+        <img id="snapshot" alt="最新の静止画" hidden>
+        <p id="snapshot-placeholder" class="placeholder">静止画はまだありません。実験を開始してください。</p>
+        <p id="snapshot-time" class="snapshot-time"></p>
+      </div>
+      <div id="player-view" class="player-view" hidden>
+        <video-js id="player" class="vjs-default-skin vjs-big-play-centered" playsinline muted></video-js>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="play-button" class="button primary" disabled>再生</button>
+      <button type="button" id="back-button" class="button" hidden>静止画に戻る</button>
+    </section>
+  </main>
+
+  <script src="/static/vendor/video.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

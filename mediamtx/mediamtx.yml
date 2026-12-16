@@ -1,0 +1,38 @@
+# MediaMTX 設定（LL-HLS 配信実験用）
+# 記載のない項目は MediaMTX のデフォルト値を使用する。
+# 各値は環境変数 MTX_<キー名の大文字> でも上書きできる（例: MTX_HLSPARTDURATION=200ms）。
+
+logLevel: info
+logDestinations: [stdout]
+
+# 使用しない機能は無効化する
+api: false
+metrics: false
+pprof: false
+playback: false
+rtmp: false
+webrtc: false
+srt: false
+moq: false
+
+# RTSP: liveserver の FFmpeg からの配信受信・静止画切り出し用
+rtsp: true
+rtspAddress: :8554
+rtspTransports: [tcp]
+
+# LL-HLS
+hls: true
+hlsAddress: :8888
+hlsVariant: lowLatency
+# 視聴者がいなくても常にセグメントを生成し、再生開始時の待ち時間をなくす
+hlsAlwaysRemux: true
+hlsSegmentCount: 7
+# セグメント長 1 秒（GOP 30 フレーム / 30fps と一致させる）
+hlsSegmentDuration: 1s
+# パート長 200 ミリ秒
+hlsPartDuration: 200ms
+hlsSegmentMaxSize: 50M
+
+paths:
+  test:
+    source: publisher

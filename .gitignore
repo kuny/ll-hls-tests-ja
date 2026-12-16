@@ -1,0 +1,5 @@
+# Video.js はビルド時に取得する
+liveserver/web/static/vendor/*
+!liveserver/web/static/vendor/.gitkeep
+.env
+.DS_Store
