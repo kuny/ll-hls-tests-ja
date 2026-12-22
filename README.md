@@ -5,6 +5,12 @@ FFmpeg で生成した時刻入りテスト映像を MediaMTX へ RTSP で配信
 
 仕様は [CLAUDE.md](CLAUDE.md) を参照してください。
 
+## 比較実験について
+
+このリポジトリは、日本的な普通の仕様書（概要・構成・画面・機能・API・非機能要件）だけで Claude Code が作った版です。
+同じ LL-HLS テスト環境を、合格ライン（判定条件）を中心に据えた指示で ChatGPT と Claude Code が作った版が [ll-hls-tests](https://github.com/kuny/ll-hls-tests) です。
+仕様の形でエージェントの探査と判定がどう変わるかを比べるための対になっています。
+
 ## 構成
 
 ```
